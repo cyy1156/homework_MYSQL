@@ -1,0 +1,41 @@
+{% extends "admin/layout.html" %}
+{% block title %}{{ '编辑' if reader else '新增' }}读者{% endblock %}
+{% block breadcrumb %}读者管理{% endblock %}
+{% block content %}
+<h4 class="mb-3">{{ '编辑读者' if reader else '新增读者' }}</h4>
+<form method="post" class="card card-body shadow-sm col-lg-8">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">借书证号</label>
+            <input class="form-control" name="card_no" required value="{{ reader.card_no if reader else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">姓名</label>
+            <input class="form-control" name="name" required value="{{ reader.name if reader else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-control" name="password" placeholder="{{ '留空则不修改' if reader else '默认 123456' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">手机</label>
+            <input class="form-control" name="phone" value="{{ reader.phone if reader else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">邮箱</label>
+            <input type="email" class="form-control" name="email" value="{{ reader.email if reader else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">状态</label>
+            <select class="form-select" name="status">
+                <option value="正常" {% if not reader or reader.status=='正常' %}selected{% endif %}>正常</option>
+                <option value="冻结" {% if reader and reader.status=='冻结' %}selected{% endif %}>冻结</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="{{ url_for('admin.readers') }}" class="btn btn-secondary">返回</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "admin/layout.html" %}
+{% block title %}借还处理{% endblock %}
+{% block breadcrumb %}借还处理{% endblock %}
+{% block content %}
+<h4 class="mb-4">借还处理</h4>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">办理借阅</div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" name="action" value="borrow">
+                    <div class="mb-3">
+                        <label class="form-label">借书证号</label>
+                        <input type="text" class="form-control" name="card_no" required
+                               value="{{ card_no or '' }}" placeholder="如 R2024001">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">图书编号</label>
+                        <input type="number" class="form-control" name="book_id" required min="1"
+                               placeholder="图书 ID">
+                    </div>
+                    <button type="submit" class="btn btn-primary">确认借阅</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">办理归还</div>
+            <div class="card-body">
+                <form method="post">
+                    <input type="hidden" name="action" value="return">
+                    <div class="mb-3">
+                        <label class="form-label">借书证号</label>
+                        <input type="text" class="form-control" name="card_no" required
+                               value="{{ card_no or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">图书编号</label>
+                        <input type="number" class="form-control" name="book_id" required min="1">
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" name="mark_paid" id="mark_paid" checked>
+                        <label class="form-check-label" for="mark_paid">逾期费已收取</label>
+                    </div>
+                    <button type="submit" class="btn btn-warning">确认归还</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if result %}
+<div class="alert alert-info">
+    上次归还：逾期 <strong>{{ result.overdue_days }}</strong> 天，
+    费用 <strong>{{ '%.2f'|format(result.amount) }}</strong> 元。
+</div>
+{% endif %}
+
+<p class="text-muted small">系统将自动校验：在馆状态、借阅上限、逾期未还；归还时自动计算逾期费用。</p>
+{% endblock %}

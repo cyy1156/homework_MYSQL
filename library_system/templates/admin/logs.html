@@ -1,0 +1,56 @@
+{% extends "admin/layout.html" %}
+{% block title %}操作日志{% endblock %}
+{% block breadcrumb %}操作日志{% endblock %}
+{% block content %}
+<h4 class="mb-3">操作日志</h4>
+
+<form class="row g-2 mb-3" method="get">
+    <div class="col-md-3">
+        <select class="form-select" name="operator_type">
+            <option value="">全部操作者类型</option>
+            <option value="reader" {% if operator_type_filter=='reader' %}selected{% endif %}>读者</option>
+            <option value="admin" {% if operator_type_filter=='admin' %}selected{% endif %}>管理员</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="action">
+            <option value="">全部动作</option>
+            {% for act in actions %}
+            <option value="{{ act }}" {% if action_filter==act %}selected{% endif %}>{{ act }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-outline-primary">筛选</button></div>
+</form>
+
+<table class="table table-sm table-hover">
+    <thead class="table-light">
+    <tr><th>时间</th><th>类型</th><th>操作者ID</th><th>动作</th><th>详情</th></tr>
+    </thead>
+    <tbody>
+    {% for log in pagination.items %}
+    <tr>
+        <td>{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ log.operator_type }}</td>
+        <td>{{ log.operator_id }}</td>
+        <td><code>{{ log.action }}</code></td>
+        <td class="small text-muted">{{ log.detail or '-' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center text-muted">暂无日志</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% if pagination.pages > 1 %}
+<nav>
+    <ul class="pagination pagination-sm">
+        {% for p in range(1, pagination.pages + 1) %}
+        <li class="page-item {% if p == pagination.page %}active{% endif %}">
+            <a class="page-link" href="{{ url_for('admin.logs', page=p, action=action_filter, operator_type=operator_type_filter) }}">{{ p }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

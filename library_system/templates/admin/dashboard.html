@@ -1,0 +1,45 @@
+{% extends "admin/layout.html" %}
+{% block title %}首页{% endblock %}
+{% block breadcrumb %}首页{% endblock %}
+{% block content %}
+<h4 class="mb-4">工作台</h4>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">图书总数</h6>
+                <p class="display-6 mb-0">{{ stats.book_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">读者人数</h6>
+                <p class="display-6 mb-0">{{ stats.reader_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">在馆图书</h6>
+                <p class="display-6 mb-0">{{ stats.available_books }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% if rule %}
+<div class="card mt-4 border-0 shadow-sm">
+    <div class="card-header bg-white">当前借阅规则</div>
+    <div class="card-body">
+        <p class="mb-1">最大借阅：<strong>{{ rule.max_books }}</strong> 本</p>
+        <p class="mb-1">借阅天数：<strong>{{ rule.borrow_days }}</strong> 天</p>
+        <p class="mb-0">逾期费用：<strong>{{ rule.fine_per_day }}</strong> 元/天</p>
+    </div>
+</div>
+{% endif %}
+<div class="alert alert-info mt-4 mb-0">
+    阶段 2 已完成登录与后台框架。图书管理、借还等功能将在阶段 3～5 实现。
+</div>
+{% endblock %}

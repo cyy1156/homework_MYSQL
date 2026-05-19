@@ -1,0 +1,46 @@
+/* 全局 */
+body {
+    min-height: 100vh;
+    background-color: #f4f6f9;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #e8f0fe 0%, #f4f6f9 100%);
+}
+
+/* 管理后台布局 */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-wrapper .sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    min-height: 100vh;
+}
+
+.admin-wrapper .sidebar .nav-link {
+    border-radius: 0.375rem;
+}
+
+.admin-wrapper .sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.admin-wrapper .main-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-wrapper .content-area {
+    flex: 1;
+}
+
+/* 读者侧栏 */
+.reader-sidebar .nav-link.active {
+    font-weight: 600;
+    color: #0d6efd;
+}

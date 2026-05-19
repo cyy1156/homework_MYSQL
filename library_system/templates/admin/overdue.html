@@ -1,0 +1,42 @@
+{% extends "admin/layout.html" %}
+{% block title %}逾期催还{% endblock %}
+{% block breadcrumb %}逾期催还{% endblock %}
+{% block content %}
+<h4 class="mb-3">逾期催还</h4>
+<p class="text-muted small">以下为应还日期已过且尚未归还的借阅记录，可填写催还备注便于跟踪。</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>借书证号</th>
+            <th>读者</th>
+            <th>图书</th>
+            <th>应还日期</th>
+            <th>逾期天数</th>
+            <th>状态</th>
+            <th>催还备注</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.reader.card_no }}</td>
+            <td>{{ r.reader.name }}</td>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.due_date.strftime('%Y-%m-%d') }}</td>
+            <td class="text-danger fw-semibold">{{ r.overdue_days }}</td>
+            <td><span class="badge bg-danger">{{ r.status }}</span></td>
+            <td style="min-width: 220px;">
+                <form method="post" action="{{ url_for('admin.overdue_notice', borrow_id=r.borrow_id) }}" class="d-flex gap-1">
+                    <input class="form-control form-control-sm" name="remark" value="{{ r.notice_remark or '' }}" placeholder="催还备注">
+                    <button class="btn btn-sm btn-outline-primary">保存</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">当前无逾期未还记录</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

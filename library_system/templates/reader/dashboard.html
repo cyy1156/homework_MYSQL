@@ -1,0 +1,45 @@
+{% extends "reader/layout.html" %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<h4 class="mb-3">读者首页</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">当前在借</h6>
+                <p class="display-6 mb-0">{{ active_count }} <small class="fs-6">本</small></p>
+                <a href="{{ url_for('reader.borrows') }}" class="small">查看我的借阅 →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">快捷入口</h6>
+                <a href="{{ url_for('reader.books') }}" class="btn btn-primary btn-sm">图书查询与借阅</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5 class="mb-2">在馆图书推荐</h5>
+<div class="table-responsive">
+    <table class="table table-sm table-hover">
+        <thead class="table-light">
+        <tr><th>书名</th><th>作者</th><th></th></tr>
+        </thead>
+        <tbody>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td><a href="{{ url_for('reader.books') }}">去借阅</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">暂无在馆图书</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

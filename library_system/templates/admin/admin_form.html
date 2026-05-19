@@ -1,0 +1,40 @@
+{% extends "admin/layout.html" %}
+{% block title %}{{ '编辑' if admin else '新增' }}管理员{% endblock %}
+{% block breadcrumb %}权限管理{% endblock %}
+{% block content %}
+<h4 class="mb-3">{{ '编辑管理员' if admin else '新增管理员' }}</h4>
+<form method="post" class="card card-body shadow-sm col-lg-8">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">用户名</label>
+            <input class="form-control" name="username" required value="{{ admin.username if admin else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">姓名</label>
+            <input class="form-control" name="real_name" required value="{{ admin.real_name if admin else '' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-control" name="password" placeholder="{{ '留空则不修改' if admin else '默认 123456' }}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">角色</label>
+            <select class="form-select" name="role">
+                <option value="librarian" {% if admin and admin.role=='librarian' %}selected{% endif %}>图书管理员</option>
+                <option value="sysadmin" {% if admin and admin.role=='sysadmin' %}selected{% endif %}>系统管理员</option>
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">状态</label>
+            <select class="form-select" name="status">
+                <option value="正常" {% if not admin or admin.status=='正常' %}selected{% endif %}>正常</option>
+                <option value="冻结" {% if admin and admin.status=='冻结' %}selected{% endif %}>冻结</option>
+            </select>
+        </div>
+    </div>
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="{{ url_for('admin.admins') }}" class="btn btn-secondary">返回</a>
+    </div>
+</form>
+{% endblock %}

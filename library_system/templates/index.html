@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <p class="lead">正在跳转...</p>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-primary">前往登录</a>
+</div>
+{% endblock %}

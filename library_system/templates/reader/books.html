@@ -1,0 +1,87 @@
+{% extends "reader/layout.html" %}
+{% block title %}图书查询{% endblock %}
+{% block content %}
+<h4 class="mb-3">图书查询</h4>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-3">
+        <input type="text" class="form-control" name="title" placeholder="书名" value="{{ title }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" name="author" placeholder="作者" value="{{ author }}">
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="category_id">
+            <option value="">全部分类</option>
+            {% for cat in categories %}
+            <option value="{{ cat.category_id }}" {% if category_id == cat.category_id %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">搜索</button>
+        <a href="{{ url_for('reader.books') }}" class="btn btn-outline-secondary">重置</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>编号</th>
+            <th>书名</th>
+            <th>作者</th>
+            <th>分类</th>
+            <th>ISBN</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for book in pagination.items %}
+        <tr>
+            <td>{{ book.book_id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.category.name if book.category else '-' }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>
+                {% if book.status == '在馆' %}
+                <span class="badge bg-success">在馆</span>
+                {% else %}
+                <span class="badge bg-secondary">借出</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if book.status == '在馆' %}
+                <form method="post" action="{{ url_for('reader.borrow_book', book_id=book.book_id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-primary">借阅</button>
+                </form>
+                {% else %}
+                <span class="text-muted small">不可借</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">暂无图书记录</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pagination.pages > 1 %}
+<nav>
+    <ul class="pagination">
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('reader.books', page=pagination.prev_num, title=title, author=author, category_id=category_id) }}">上一页</a>
+        </li>
+        <li class="page-item disabled"><span class="page-link">{{ pagination.page }} / {{ pagination.pages }}</span></li>
+        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('reader.books', page=pagination.next_num, title=title, author=author, category_id=category_id) }}">下一页</a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

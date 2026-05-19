@@ -1,0 +1,30 @@
+{% extends "reader/layout.html" %}
+{% block title %}个人信息{% endblock %}
+{% block content %}
+<h4 class="mb-3">个人信息</h4>
+<p class="text-muted">借书证号与姓名由馆员维护，此处可修改联系方式与登录密码。</p>
+
+<form method="post" class="card card-body shadow-sm col-lg-6">
+    <div class="mb-3">
+        <label class="form-label">借书证号</label>
+        <input class="form-control" value="{{ reader.card_no }}" disabled>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">姓名</label>
+        <input class="form-control" value="{{ reader.name }}" disabled>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">手机</label>
+        <input class="form-control" name="phone" value="{{ reader.phone or '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">邮箱</label>
+        <input type="email" class="form-control" name="email" value="{{ reader.email or '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label">新密码</label>
+        <input type="password" class="form-control" name="password" placeholder="留空则不修改">
+    </div>
+    <button type="submit" class="btn btn-primary">保存修改</button>
+</form>
+{% endblock %}

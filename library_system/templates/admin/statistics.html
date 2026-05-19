@@ -1,0 +1,107 @@
+{% extends "admin/layout.html" %}
+{% block title %}统计报表{% endblock %}
+{% block breadcrumb %}统计报表{% endblock %}
+{% block content %}
+<h4 class="mb-3">统计报表</h4>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <div class="text-muted small">总借阅次数</div>
+            <div class="fs-4 fw-bold">{{ summary.total_borrows }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <div class="text-muted small">在借册数</div>
+            <div class="fs-4 fw-bold text-primary">{{ summary.active_borrows }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <div class="text-muted small">读者数</div>
+            <div class="fs-4 fw-bold">{{ summary.total_readers }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm text-center p-3">
+            <div class="text-muted small">馆藏图书</div>
+            <div class="fs-4 fw-bold">{{ summary.total_books }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">热门图书 TOP10</div>
+            <div class="card-body"><div id="chartBooks" style="height:320px;"></div></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">活跃读者 TOP10</div>
+            <div class="card-body"><div id="chartReaders" style="height:320px;"></div></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">借阅量（按月）</div>
+            <div class="card-body"><div id="chartMonth" style="height:320px;"></div></div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header">分类借阅占比</div>
+            <div class="card-body"><div id="chartCategory" style="height:320px;"></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+const DATA = {{ chart_json|safe }};
+
+function barChart(elId, title, items, color) {
+    const chart = echarts.init(document.getElementById(elId));
+    const names = items.map(i => i.name).slice().reverse();
+    const values = items.map(i => i.value).slice().reverse();
+    chart.setOption({
+        tooltip: { trigger: 'axis' },
+        grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+        xAxis: { type: 'value' },
+        yAxis: { type: 'category', data: names, inverse: true },
+        series: [{ name: title, type: 'bar', data: values, itemStyle: { color: color } }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function lineChart(elId, labels, values) {
+    const chart = echarts.init(document.getElementById(elId));
+    chart.setOption({
+        tooltip: { trigger: 'axis' },
+        xAxis: { type: 'category', data: labels },
+        yAxis: { type: 'value', minInterval: 1 },
+        series: [{ name: '借阅量', type: 'line', smooth: true, data: values, areaStyle: {} }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+function pieChart(elId, items) {
+    const chart = echarts.init(document.getElementById(elId));
+    chart.setOption({
+        tooltip: { trigger: 'item' },
+        legend: { bottom: 0 },
+        series: [{ name: '借阅占比', type: 'pie', radius: '55%', data: items }]
+    });
+    window.addEventListener('resize', () => chart.resize());
+}
+
+barChart('chartBooks', '借阅次数', DATA.top_books, '#0d6efd');
+barChart('chartReaders', '借阅次数', DATA.top_readers, '#198754');
+lineChart('chartMonth', DATA.by_month.labels, DATA.by_month.values);
+pieChart('chartCategory', DATA.categories);
+</script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "reader/layout.html" %}
+{% block title %}我的借阅{% endblock %}
+{% block content %}
+<h4 class="mb-3">我的借阅记录</h4>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>书名</th>
+            <th>借阅日期</th>
+            <th>应还日期</th>
+            <th>归还日期</th>
+            <th>续借次数</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td>{{ r.book.title }}</td>
+            <td>{{ r.borrow_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ r.due_date.strftime('%Y-%m-%d') }}</td>
+            <td>{{ r.return_date.strftime('%Y-%m-%d') if r.return_date else '-' }}</td>
+            <td>{{ r.renew_count }}</td>
+            <td>
+                {% if r.status == '借阅中' %}
+                <span class="badge bg-primary">借阅中</span>
+                {% elif r.status == '逾期' %}
+                <span class="badge bg-danger">逾期</span>
+                {% else %}
+                <span class="badge bg-secondary">已归还</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if r.status in ['借阅中', '逾期'] %}
+                <form method="post" action="{{ url_for('reader.return_book', book_id=r.book_id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-warning">归还</button>
+                </form>
+                {% if r.renew_count < 1 and r.status == '借阅中' %}
+                <form method="post" action="{{ url_for('reader.renew_book', borrow_id=r.borrow_id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-primary">续借</button>
+                </form>
+                {% endif %}
+                {% else %}
+                {% if r.overdue_fee %}
+                <span class="small text-muted">逾期费 ¥{{ '%.2f'|format(r.overdue_fee.amount) }}</span>
+                {% else %}
+                -
+                {% endif %}
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted">暂无借阅记录</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "admin/layout.html" %}
+{% block title %}数据备份{% endblock %}
+{% block breadcrumb %}数据备份{% endblock %}
+{% block content %}
+<h4 class="mb-3">数据备份与恢复</h4>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <p class="text-muted">导出当前 <code>library_db</code> 全库 SQL 文件至 <code>backups/</code> 目录。优先使用 <code>mysqldump</code>，不可用时自动改用 Python 导出。</p>
+        <form method="post">
+            <button type="submit" class="btn btn-primary">立即备份</button>
+        </form>
+    </div>
+</div>
+
+<h5 class="mb-2">历史备份</h5>
+<table class="table table-hover">
+    <thead class="table-light"><tr><th>文件名</th><th>大小</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for f in backups %}
+    <tr>
+        <td>{{ f.name }}</td>
+        <td>{{ '%.1f'|format(f.stat().st_size / 1024) }} KB</td>
+        <td>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.backup_download', filename=f.name) }}">下载</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-muted text-center">尚无备份文件</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<div class="card mt-4 border-warning">
+    <div class="card-header bg-warning-subtle">恢复说明</div>
+    <div class="card-body small">
+        <ol class="mb-0">
+            <li>停止应用或确保无人写入数据库。</li>
+            <li>使用 MySQL 客户端导入备份：<code>mysql -u root -p library_db &lt; backups/xxx.sql</code></li>
+            <li>或在 PowerShell 中重新执行 <code>.\scripts\init-db.ps1</code> 进行全量重建（会清空数据）。</li>
+            <li>恢复后重启 <code>python app.py</code> 并验证登录与借阅功能。</li>
+        </ol>
+    </div>
+</div>
+{% endblock %}

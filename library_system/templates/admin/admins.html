@@ -1,0 +1,36 @@
+{% extends "admin/layout.html" %}
+{% block title %}权限管理{% endblock %}
+{% block breadcrumb %}权限管理{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">管理员账号</h4>
+    <a href="{{ url_for('admin.admin_add') }}" class="btn btn-primary btn-sm">新增管理员</a>
+</div>
+
+<table class="table table-hover">
+    <thead class="table-light">
+    <tr><th>ID</th><th>用户名</th><th>姓名</th><th>角色</th><th>状态</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+    {% for a in admins %}
+    <tr>
+        <td>{{ a.admin_id }}</td>
+        <td>{{ a.username }}</td>
+        <td>{{ a.real_name }}</td>
+        <td>{% if a.role == 'sysadmin' %}系统管理员{% else %}图书管理员{% endif %}</td>
+        <td><span class="badge bg-{{ 'success' if a.status=='正常' else 'secondary' }}">{{ a.status }}</span></td>
+        <td>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.admin_edit', admin_id=a.admin_id) }}">编辑</a>
+            {% if a.admin_id != current_user.entity_id %}
+            <form method="post" action="{{ url_for('admin.admin_delete', admin_id=a.admin_id) }}" class="d-inline" onsubmit="return confirm('确认删除？');">
+                <button class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center text-muted">暂无管理员</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

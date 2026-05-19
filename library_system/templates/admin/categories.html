@@ -1,0 +1,52 @@
+{% extends "admin/layout.html" %}
+{% block title %}图书分类{% endblock %}
+{% block breadcrumb %}图书分类{% endblock %}
+{% block content %}
+<h4 class="mb-3">图书分类管理</h4>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">新增分类</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.category_add') }}" class="row g-2">
+            <div class="col-md-4">
+                <input class="form-control" name="name" placeholder="分类名称" required>
+            </div>
+            <div class="col-md-5">
+                <input class="form-control" name="description" placeholder="描述（可选）">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">添加</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-hover align-middle">
+    <thead class="table-light">
+    <tr><th>ID</th><th>名称</th><th>描述</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+    {% for c in categories %}
+    <tr>
+        <td>{{ c.category_id }}</td>
+        <td>
+            <form id="cat-{{ c.category_id }}" method="post" action="{{ url_for('admin.category_edit', category_id=c.category_id) }}">
+                <input class="form-control form-control-sm" name="name" value="{{ c.name }}" required>
+            </form>
+        </td>
+        <td>
+            <input class="form-control form-control-sm" form="cat-{{ c.category_id }}" name="description" value="{{ c.description or '' }}">
+        </td>
+        <td>
+            <button type="submit" form="cat-{{ c.category_id }}" class="btn btn-sm btn-outline-primary">保存</button>
+            <form method="post" action="{{ url_for('admin.category_delete', category_id=c.category_id) }}" class="d-inline" onsubmit="return confirm('确认删除？');">
+                <button class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center text-muted">暂无分类</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
