@@ -8,6 +8,10 @@
 
 项目价值在于「**标准化设计文档 + 可运行实现 + 自动化测试**」三件套齐全，可直接作为课程设计/毕业设计的参考范式。
 
+| 数据库 ER 图 | 实体关系图 |
+|---|---|
+| ![数据库 ER 图](ER_picture.jpg) | ![实体关系图](relationship_picture.jpg) |
+
 ## 技术栈
 
 Python 3.9+（推荐 3.10–3.12）· Flask · MySQL 8.0 · SQLAlchemy · Flask-Login · Bootstrap 5 · pytest
